@@ -1,0 +1,53 @@
+..........F                                                              [100%]
+================================== FAILURES ===================================
+_______________ test_total_score_single_invalid_argument_raises _______________
+
+    @settings(max_examples=500)
+>   @given(
+            
+        args=valid_args,
+        name=st.sampled_from(list(LIMITS)),
+        off=st.floats(min_value=0.001, max_value=50, allow_nan=False),
+        below=st.booleans(),
+    )
+
+tests_hypothesis\test_properties.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = {'att': 0.0, 'exam': 0.0, 'lab': 0.0, 'quiz1': 0.0, ...}, name = 'lab'
+off = 1.0, below = False
+
+    @settings(max_examples=500)
+    @given(
+        args=valid_args,
+        name=st.sampled_from(list(LIMITS)),
+        off=st.floats(min_value=0.001, max_value=50, allow_nan=False),
+        below=st.booleans(),
+    )
+    def test_total_score_single_invalid_argument_raises(args, name, off, below):
+        broken = dict(args)
+        broken[name] = -off if below else LIMITS[name] + off
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_single_invalid_argument_raises(
+E           args={'att': 0.0, 'lab': 0.0, 'quiz1': 0.0, 'quiz2': 0.0, 'exam': 0.0},
+E           name='lab',
+E           off=1.0,
+E           below=False,
+E       )
+
+tests_hypothesis\test_properties.py:93: Failed
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      5     30      5    86%   47, 61, 63, 65, 67
+-----------------------------------------------------
+TOTAL        39      5     30      5    86%
+================================= Hypothesis ==================================
+`git apply .hypothesis\patches\2026-12-15--0aa005bd.patch` to add failing test cases to your code.
+=========================== short test summary info ===========================
+FAILED tests_hypothesis/test_properties.py::test_total_score_single_invalid_argument_raises
+1 failed, 10 passed in 3.75s
