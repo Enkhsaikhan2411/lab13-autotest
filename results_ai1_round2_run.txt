@@ -1,0 +1,89 @@
+........................................................................ [ 43%]
+........................................................................ [ 87%]
+......F.F.........F..                                                    [100%]
+================================== FAILURES ===================================
+__________________ test_total_score_invalid[5-40.001-5-5-15] __________________
+
+att = 5, lab = 40.001, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            (-0.001, 20, 5, 5, 15),
+            (10.001, 20, 5, 5, 15),
+            (-1, 20, 5, 5, 15),
+            (11, 20, 5, 5, 15),
+    
+            (5, -0.001, 5, 5, 15),
+            (5, 40.001, 5, 5, 15),
+            (5, -1, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+    
+            (5, 20, -0.001, 5, 15),
+            (5, 20, 10.001, 5, 15),
+            (5, 20, 5, -0.001, 15),
+            (5, 20, 5, 10.001, 15),
+    
+            (5, 20, 5, 5, -0.001),
+            (5, 20, 5, 5, 30.001),
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 31),
+        ],
+    )
+    def test_total_score_invalid(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1\test_calc_ai1_round2.py:215: Failed
+____________________ test_total_score_invalid[5-41-5-5-15] ____________________
+
+att = 5, lab = 41, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            (-0.001, 20, 5, 5, 15),
+            (10.001, 20, 5, 5, 15),
+            (-1, 20, 5, 5, 15),
+            (11, 20, 5, 5, 15),
+    
+            (5, -0.001, 5, 5, 15),
+            (5, 40.001, 5, 5, 15),
+            (5, -1, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+    
+            (5, 20, -0.001, 5, 15),
+            (5, 20, 10.001, 5, 15),
+            (5, 20, 5, -0.001, 15),
+            (5, 20, 5, 10.001, 15),
+    
+            (5, 20, 5, 5, -0.001),
+            (5, 20, 5, 5, 30.001),
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 31),
+        ],
+    )
+    def test_total_score_invalid(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1\test_calc_ai1_round2.py:215: Failed
+_____________________ test_lab_score_above_40_is_invalid ______________________
+
+    def test_lab_score_above_40_is_invalid():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1\test_calc_ai1_round2.py:228: Failed
+=========================== short test summary info ===========================
+FAILED tests_ai1/test_calc_ai1_round2.py::test_total_score_invalid[5-40.001-5-5-15]
+FAILED tests_ai1/test_calc_ai1_round2.py::test_total_score_invalid[5-41-5-5-15]
+FAILED tests_ai1/test_calc_ai1_round2.py::test_lab_score_above_40_is_invalid
+3 failed, 162 passed in 0.68s
